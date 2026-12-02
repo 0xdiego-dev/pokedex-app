@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Pokédex técnica conectada con PokeAPI.">
+    <title>Pokédex — Ficha técnica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <script src="app.js?v=2" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="masthead">
+        <a class="wordmark" href="/" aria-label="Pokédex, inicio">POKÉDEX<span> / ARCHIVO NACIONAL</span></a>
+        <p class="masthead-note">CATÁLOGO DE CAMPO <span>·</span> DATOS EN TIEMPO REAL</p>
+      </header>
+
+      <section class="search-panel" aria-labelledby="search-title">
+        <div class="section-kicker" id="search-title">CONSULTA <span>01</span></div>
+        <form id="search-form" class="search-form">
+          <label class="sr-only" for="pokemon-query">Nombre o número de Pokédex</label>
+          <span class="query-prefix" aria-hidden="true">N.º / NOMBRE</span>
+          <input
+            id="pokemon-query"
+            name="pokemon"
+            type="search"
+            placeholder="Ej. Bulbasaur o 1"
+            autocomplete="off"
+            required
+          >
+          <button class="search-button" id="search-button" type="submit">BUSCAR <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+
+      <div id="loading-message" class="notice notice-loading" role="status" aria-live="polite" hidden>
+        <span class="loading-mark" aria-hidden="true"></span>
+        <span id="loading-text">CONSULTANDO POKEAPI</span>
+      </div>
+      <div id="error-message" class="notice notice-error" role="alert" hidden></div>
+
+      <section id="pokemon-record" class="record-grid" aria-label="Ficha del Pokémon" hidden>
+        <article class="visual-panel">
+          <div class="panel-heading">
+            <span>01 / REGISTRO VISUAL</span>
+            <span class="heading-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="image-frame">
+            <img id="pokemon-image" alt="" hidden>
+            <p id="image-fallback" class="image-fallback" hidden>IMAGEN NO DISPONIBLE</p>
+            <span id="image-index" class="image-index"></span>
+          </div>
+
+          <div class="media-controls">
+            <button id="image-toggle" class="text-button" type="button" aria-pressed="false" hidden>
+              VISTA: ILUSTRACIÓN
+            </button>
+            <button id="audio-button" class="text-button audio-button" type="button" disabled>
+              [ ▶ REPRODUCIR CRÍA ]
+            </button>
+          </div>
+          <p id="audio-status" class="audio-status" role="status" aria-live="polite"></p>
+        </article>
+
+        <article class="identity-panel">
+          <div class="panel-heading">
+            <span>02 / IDENTIFICACIÓN</span>
+            <span class="heading-rule" aria-hidden="true"></span>
+          </div>
+
+          <div class="identity-block">
+            <p id="pokemon-id" class="pokemon-id"></p>
+            <h1 id="pokemon-name"></h1>
+            <div id="pokemon-types" class="type-list" aria-label="Tipos"></div>
+          </div>
+
+          <div class="measure-grid">
+            <div class="measure-cell">
+              <span class="data-label">ALTURA</span>
+              <span class="measure-value"><span id="pokemon-height"></span><small>m</small></span>
+            </div>
+            <div class="measure-cell">
+              <span class="data-label">PESO</span>
+              <span class="measure-value"><span id="pokemon-weight"></span><small>kg</small></span>
+            </div>
+          </div>
+
+          <div class="abilities-block">
+            <span class="data-label">HABILIDADES</span>
+            <ul id="pokemon-abilities" class="ability-list"></ul>
+          </div>
+        </article>
+
+        <section class="stats-panel" aria-labelledby="stats-title">
+          <div class="panel-heading">
+            <span id="stats-title">03 / ESTADÍSTICAS BASE</span>
+            <span class="stats-scale">ESCALA 0—255</span>
+          </div>
+          <div id="stats-list" class="stats-list"></div>
+        </section>
+      </section>
+
+      <section class="collection-section" aria-labelledby="collection-title">
+        <header class="collection-heading">
+          <div class="panel-heading">
+            <span id="collection-title">04 / PRIMEROS 15 POKÉMON</span>
+            <span class="heading-rule" aria-hidden="true"></span>
+          </div>
+          <p id="collection-status" class="collection-status" role="status" aria-live="polite">
+            CARGANDO REGISTROS 001—015
+          </p>
+        </header>
+        <div id="pokemon-collection" class="collection-grid"></div>
+      </section>
+
+      <footer class="page-footer">
+        <span>FUENTE: POKEAPI</span>
+        <span>ARCHIVOS LOCALES: POKEMON_DATA/</span>
+      </footer>
+    </main>
+  </body>
+</html>

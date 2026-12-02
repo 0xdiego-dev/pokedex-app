@@ -1,0 +1,1 @@
+https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/8.ogg
